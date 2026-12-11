@@ -1,0 +1,23 @@
+.product-ledger .panel > dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+.product-ledger dl > div {
+  border-top: 1px solid var(--line);
+  padding-top: 0.45rem;
+  overflow-wrap: anywhere;
+}
+.product-ledger dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.product-ledger dd {
+  margin: 0.2rem 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.product-ledger .action-row button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}

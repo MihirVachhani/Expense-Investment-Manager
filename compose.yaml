@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${TRACKER_PORT:-8000}:8000"
+    environment:
+      TRACKER_DATABASE: /data/${TRACKER_DB_NAME:-tracker.sqlite3}
+      TRACKER_ORIGIN: ${TRACKER_ORIGIN:-http://127.0.0.1:${TRACKER_PORT:-8000}}
+    volumes:
+      - tracker-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  tracker-data:

@@ -1,0 +1,81 @@
+{
+  "currency": "USD",
+  "scale": 2,
+  "cases": {
+    "transfer_with_fee": {
+      "entries": [
+        {"event": "transfer", "postings": {"asset.checking": "-101.00", "asset.savings": "100.00", "expense.fees": "1.00"}}
+      ],
+      "changes": {"asset.checking": "-101.00", "asset.savings": "100.00", "expense.fees": "1.00"},
+      "net_expense": "1.00", "net_income": "0.00"
+    },
+    "lot_lifecycle": {
+      "entries": [
+        {"event": "buy", "units": 3, "unit_price": "10.00", "fee": "1.00", "postings": {"asset.cash": "-31.00", "asset.lot_cost": "31.00"}},
+        {"event": "sell", "units": 1, "unit_price": "12.50", "fee": "0.10", "postings": {"asset.cash": "12.40", "asset.lot_cost": "-10.33", "income.realized": "-2.07"}},
+        {"event": "sell", "units": 1, "unit_price": "12.50", "fee": "0.10", "postings": {"asset.cash": "12.40", "asset.lot_cost": "-10.34", "income.realized": "-2.06"}},
+        {"event": "sell", "units": 1, "unit_price": "9.50", "fee": "0.10", "postings": {"asset.cash": "9.40", "asset.lot_cost": "-10.33", "income.realized": "0.93"}}
+      ],
+      "changes": {"asset.cash": "3.20", "asset.lot_cost": "0.00", "income.realized": "-3.20"},
+      "net_expense": "0.00", "net_income": "3.20"
+    },
+    "lot_half_even_tie": {
+      "entries": [
+        {"event": "buy", "units": 2, "unit_price": "0.02", "fee": "0.01", "postings": {"asset.cash": "-0.05", "asset.lot_cost": "0.05"}},
+        {"event": "sell", "units": 1, "unit_price": "0.04", "fee": "0.00", "postings": {"asset.cash": "0.04", "asset.lot_cost": "-0.02", "income.realized": "-0.02"}},
+        {"event": "sell", "units": 1, "unit_price": "0.04", "fee": "0.00", "postings": {"asset.cash": "0.04", "asset.lot_cost": "-0.03", "income.realized": "-0.01"}}
+      ],
+      "changes": {"asset.cash": "0.03", "asset.lot_cost": "0.00", "income.realized": "-0.03"},
+      "net_expense": "0.00", "net_income": "0.03"
+    },
+    "ipo_partial_allotment": {
+      "entries": [
+        {"event": "reserve", "postings": {"asset.cash": "-100.00", "asset.reserved": "100.00"}},
+        {"event": "settle", "postings": {"asset.reserved": "-100.00", "asset.lot_cost": "60.00", "asset.cash": "40.00"}}
+      ],
+      "changes": {"asset.cash": "-60.00", "asset.reserved": "0.00", "asset.lot_cost": "60.00"},
+      "net_expense": "0.00", "net_income": "0.00"
+    },
+    "ipo_no_allotment": {
+      "entries": [
+        {"event": "reserve", "postings": {"asset.cash": "-100.00", "asset.reserved": "100.00"}},
+        {"event": "release", "postings": {"asset.reserved": "-100.00", "asset.cash": "100.00"}}
+      ],
+      "changes": {"asset.cash": "0.00", "asset.reserved": "0.00"},
+      "net_expense": "0.00", "net_income": "0.00"
+    },
+    "ipo_full_allotment": {
+      "entries": [
+        {"event": "reserve", "postings": {"asset.cash": "-100.00", "asset.reserved": "100.00"}},
+        {"event": "settle", "postings": {"asset.reserved": "-100.00", "asset.lot_cost": "100.00"}}
+      ],
+      "changes": {"asset.cash": "-100.00", "asset.reserved": "0.00", "asset.lot_cost": "100.00"},
+      "net_expense": "0.00", "net_income": "0.00"
+    },
+    "partial_refunds": {
+      "entries": [
+        {"event": "expense", "postings": {"asset.cash": "-80.00", "expense.goods": "80.00"}},
+        {"event": "refund", "postings": {"asset.cash": "25.00", "expense.goods": "-25.00"}},
+        {"event": "refund", "postings": {"asset.cash": "15.00", "expense.goods": "-15.00"}}
+      ],
+      "changes": {"asset.cash": "-40.00", "expense.goods": "40.00"},
+      "net_expense": "40.00", "net_income": "0.00"
+    },
+    "partial_repayment_lender": {
+      "entries": [
+        {"event": "advance", "postings": {"asset.cash": "-120.00", "asset.receivable": "120.00"}},
+        {"event": "repayment", "postings": {"asset.cash": "52.00", "asset.receivable": "-50.00", "income.interest": "-2.00"}}
+      ],
+      "changes": {"asset.cash": "-68.00", "asset.receivable": "70.00", "income.interest": "-2.00"},
+      "net_expense": "0.00", "net_income": "2.00"
+    },
+    "partial_repayment_borrower": {
+      "entries": [
+        {"event": "borrow", "postings": {"asset.cash": "120.00", "liability.loan": "-120.00"}},
+        {"event": "repayment", "postings": {"asset.cash": "-52.00", "liability.loan": "50.00", "expense.interest": "2.00"}}
+      ],
+      "changes": {"asset.cash": "68.00", "liability.loan": "-70.00", "expense.interest": "2.00"},
+      "net_expense": "2.00", "net_income": "0.00"
+    }
+  }
+}

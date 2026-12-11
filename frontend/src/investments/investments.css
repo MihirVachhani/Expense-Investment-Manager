@@ -1,0 +1,40 @@
+.broker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+.broker-tabs button[aria-pressed='true'] {
+  color: var(--on);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.investment-desk .fee-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.65rem 0 1rem;
+}
+.investment-desk .fee-list div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.25rem 0;
+}
+.fee-list dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.investment-desk .allocation {
+  margin: 0.8rem 0;
+}
+.investment-desk .metrics strong {
+  overflow-wrap: anywhere;
+}
+.investment-desk table td {
+  font-variant-numeric: tabular-nums;
+}
+.investment-desk .audit-sheet {
+  overflow-wrap: anywhere;
+}

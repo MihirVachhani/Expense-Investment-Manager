@@ -1,0 +1,185 @@
+.finance {
+  min-width: 0;
+}
+.finance fieldset {
+  min-width: 0;
+}
+.plain-fields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.bank-opening,
+.audit-sheet {
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.bank-opening legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+.balance-cards,
+.metrics,
+.breakdown-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.balance-card,
+.metrics > div {
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 1rem;
+  background: var(--bg);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.balance-card h3,
+.metrics span {
+  margin: 0 0 0.55rem;
+}
+.balance-card strong,
+.metrics strong {
+  font:
+    600 1.3rem/1.3 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+.balance-card p:not(.eyebrow) {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.65rem 0;
+}
+.metrics {
+  margin: 1rem 0;
+}
+.metrics > div {
+  background: var(--soft);
+}
+.metrics span {
+  display: block;
+  font-size: 0.86rem;
+}
+.finance details > summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.7rem 0;
+}
+.finance .edit-bank {
+  border-top: 1px solid var(--line);
+}
+.finance .category-manager > summary {
+  font-size: 1.15rem;
+}
+.finance .section-head,
+.finance .action-row,
+.finance-filters {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.finance .section-head {
+  justify-content: space-between;
+}
+.finance .action-row {
+  margin: 0.7rem 0;
+}
+.finance-filters .field {
+  min-width: 9rem;
+  flex: 1;
+}
+.table-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.finance table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.finance table caption {
+  text-align: left;
+  color: var(--muted);
+  padding: 0.45rem 0;
+}
+.finance th,
+.finance td {
+  text-align: left;
+  padding: 0.65rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.finance th {
+  background: var(--soft);
+  white-space: nowrap;
+}
+.finance td small {
+  display: block;
+  color: var(--muted);
+}
+.finance .money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.finance .row-link {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+  text-align: left;
+  text-decoration: underline;
+}
+.finance .posting-preview,
+.recovery-note {
+  padding: 0.75rem;
+  background: var(--soft);
+  border-radius: 0.4rem;
+}
+.finance .breakdown {
+  max-height: 19rem;
+}
+.monthly-chart {
+  width: 100%;
+  min-width: 0;
+}
+.finance input,
+.finance select {
+  max-width: 100%;
+}
+.finance h3 {
+  margin-top: 1.3rem;
+}
+.finance #daily-spend {
+  scroll-margin-top: 1rem;
+}
+.audit-sheet form {
+  margin-top: 1rem;
+}
+@media (max-width: 760px) {
+  .finance .panel {
+    padding: 1rem;
+  }
+  .finance .metrics,
+  .finance .balance-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  }
+  .finance-filters .field {
+    min-width: min(100%, 9rem);
+  }
+  .finance td,
+  .finance th {
+    padding: 0.5rem;
+  }
+  .finance .row-link {
+    min-height: 2.3rem;
+  }
+  .finance .fields-grid {
+    gap: 0;
+  }
+}

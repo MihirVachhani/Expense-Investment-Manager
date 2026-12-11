@@ -1,0 +1,25 @@
+# Only the two build stages' inputs enter the context.
+**
+!requirements.txt
+!backend/*.py
+!database/migrations/*.sql
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/*.ts
+!frontend/src/*.tsx
+!frontend/src/*.css
+!frontend/src/personal/*.ts
+!frontend/src/personal/*.tsx
+!frontend/src/personal/*.css
+!frontend/src/investments/*.ts
+!frontend/src/investments/*.tsx
+!frontend/src/investments/*.css
+!frontend/src/products/*.ts
+!frontend/src/products/*.tsx
+!frontend/src/products/*.css
+!frontend/src/reports/*.ts
+!frontend/src/reports/*.tsx
+!frontend/src/reports/*.css
